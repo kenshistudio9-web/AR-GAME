@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#070d18">
+<title>AR WARS BETA</title>
+<style>
+:root{color-scheme:dark;--bg:#070d18;--panel:#0c1a2a;--line:#28445a;--cyan:#52e5ff;--muted:#9aafc1;--orange:#ff6545}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:#f2f8ff;font-family:Arial,system-ui,sans-serif}
+body{min-height:100svh;background:radial-gradient(ellipse at 70% 15%,#102b43 0,transparent 42%),var(--bg)}
+#menu{min-height:100svh;max-width:760px;margin:auto;padding:calc(24px + env(safe-area-inset-top)) 22px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--cyan);color:var(--cyan);font-weight:900;font-size:18px;transform:skew(-7deg)}
+.brandname{font-weight:900;letter-spacing:1.5px;font-size:20px}.brandname span{color:var(--cyan)}
+.sub{font-size:9px;color:var(--muted);letter-spacing:2px;margin-top:4px}
+.hero{padding:52px 0 28px}
+.kicker{font-size:10px;letter-spacing:3px;color:var(--cyan);font-weight:700}
+h1{font-size:clamp(42px,12vw,76px);line-height:.92;letter-spacing:-3px;margin:13px 0 15px;font-weight:900}
+h1 em{font-style:normal;color:var(--cyan)}
+.hero p{max-width:440px;color:var(--muted);line-height:1.55;margin:0;font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mode{position:relative;text-align:left;min-height:150px;padding:16px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#10243a,#091522);color:white;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.mode:active{transform:scale(.98)}.mode.primary{border-color:#39cce9;box-shadow:inset 0 0 24px #1b9db51a}
+.num{font-size:10px;color:var(--cyan);letter-spacing:2px}.symbol{font-size:25px;color:var(--cyan);line-height:1}
+.mode strong{font-size:13px;letter-spacing:.5px}.mode small{font-size:11px;color:var(--muted);line-height:1.35}
+.go{margin-top:auto;color:var(--cyan);font-size:10px;font-weight:800;letter-spacing:1.5px}
+.mode.disabled{opacity:.55}
+.footer{display:flex;justify-content:space-between;gap:10px;margin-top:auto;padding-top:28px;color:#6e8599;font-size:9px;letter-spacing:1px}
+.footer button{border:1px solid var(--line);background:#0d1a29;color:#d8e9f4;border-radius:8px;padding:9px 12px;font-size:10px}
+#soloView{position:fixed;inset:0;background:#000;display:none;z-index:5}
+#soloFrame{border:0;width:100%;height:100%;display:block;background:#000}
+#back{position:absolute;z-index:8;top:calc(10px + env(safe-area-inset-top));left:10px;border:1px solid #ffffff70;border-radius:10px;background:#071522d9;color:#fff;padding:10px 13px;font-weight:700}
+#notice{position:fixed;inset:0;display:none;z-index:10;background:#000a;align-items:center;justify-content:center;padding:24px}
+.noticebox{max-width:360px;border:1px solid var(--line);border-radius:16px;background:#0c1a2a;padding:22px;line-height:1.5}
+.noticebox strong{color:var(--cyan)}.noticebox button{display:block;margin-top:16px;padding:10px 16px;border-radius:9px;border:0;background:var(--cyan);color:#06111c;font-weight:800}
+@media(min-width:620px){#menu{justify-content:center}.hero{padding-top:65px}.mode{min-height:170px}}
+</style>
+</head>
+<body>
+<main id="menu">
+  <header class="brand"><div class="mark">AW</div><div><div class="brandname">AR WARS <span>BETA</span></div><div class="sub">TACTICAL DRONE COMBAT</div></div></header>
+  <section class="hero"><div class="kicker">MOBILE COMBAT SIMULATION</div><h1>SAHAYA<br><em>GİR.</em></h1><p>Drone filolarına karşı savaş. Solo modunda yüklediğin kamera ve oda tarama tabanlı oyun sistemini kullan.</p></section>
+  <section class="grid">
+    <button class="mode primary" id="solo"><span class="num">01 / SOLO</span><span class="symbol">◈</span><strong>SOLO OPERASYON</strong><small>Kamera destekli drone savaşı</small><span class="go">OYNA ↗</span></button>
+    <button class="mode" id="training"><span class="num">02 / TRAINING</span><span class="symbol">◎</span><strong>ANTRENMAN</strong><small>Hedef tahtası ve nişan çalışması</small><span class="go">AÇ ↗</span></button>
+    <button class="mode disabled" id="duel"><span class="num">03 / ONLINE</span><span class="symbol">⌁</span><strong>1V1 ONLINE</strong><small>Çevrimiçi düello</small><span class="go">SONRAKİ SÜRÜM</span></button>
+    <button class="mode disabled" id="multi"><span class="num">04 / SQUAD</span><span class="symbol">⟁</span><strong>MULTIPLAYER</strong><small>Çok oyunculu savaş</small><span class="go">SONRAKİ SÜRÜM</span></button>
+  </section>
+  <footer class="footer"><span>AR WARS BETA • WEB BUILD</span><span>SOLO ENGINE ENTEGRE</span></footer>
+</main>
+<section id="soloView" aria-label="Solo operasyon">
+  <button id="back">← ANA MENÜ</button>
+  <iframe id="soloFrame" src="about:blank" allow="camera; microphone; accelerometer; gyroscope; autoplay; fullscreen" allowfullscreen></iframe>
+</section>
+<div id="notice"><div class="noticebox"><strong id="noticeTitle">BİLGİ</strong><p id="noticeText"></p><button id="noticeClose">TAMAM</button></div></div>
+<script>
+const menu=document.getElementById('menu'),soloView=document.getElementById('soloView'),frame=document.getElementById('soloFrame');
+function showNotice(title,msg){document.getElementById('noticeTitle').textContent=title;document.getElementById('noticeText').textContent=msg;document.getElementById('notice').style.display='flex'}
+document.getElementById('solo').addEventListener('click',()=>{
+  menu.style.display='none';soloView.style.display='block';
+  if(frame.src==='about:blank') frame.src='solo.html';
+});
+document.getElementById('back').addEventListener('click',()=>{
+  frame.src='about:blank';
+  soloView.style.display='none';menu.style.display='flex';
+});
+document.getElementById('training').addEventListener('click',()=>showNotice('ANTRENMAN','Antrenman modu bu pakette henüz bağlanmadı. Solo modu, gönderdiğin HTML dosyasının kendisidir.'));
+document.getElementById('duel').addEventListener('click',()=>showNotice('1V1 ONLINE','Çevrimiçi düello henüz etkin değil. Bunun için oyuncu eşleştirme ve sunucu tarafı oyun altyapısı gerekiyor.'));
+document.getElementById('multi').addEventListener('click',()=>showNotice('MULTIPLAYER','Çok oyunculu mod henüz etkin değil. Bu paket solo oyun entegrasyonunu tamamlar.'));
+document.getElementById('noticeClose').addEventListener('click',()=>document.getElementById('notice').style.display='none');
+</script>
+</body>
+</html>
